@@ -19,7 +19,7 @@
 | --- | --- | --- |
 | 数据预处理与统计 | 待填写 | `data/` |
 | 算法一：YOLO | 待填写 | `algorithms/yolo/` |
-| 算法二：待确定 | 待填写 | `algorithms/<second-model>/` |
+| 算法二：RT-DETR | 待填写 | `algorithms/<second-model>/` |
 | 后端算法集成 | 待填写 | `system/backend/` |
 | 前端智慧大屏 | 待填写 | `system/frontend/` |
 
@@ -36,7 +36,7 @@ safety-helmet-project/
 │   └── scripts/             # 清洗、转换、划分脚本
 ├── algorithms/
 │   ├── yolo/                # 算法一：YOLO（当前重点）
-│   └── <second-model>/      # 算法二（待定）
+│   └── <second-model>/      # 算法二：RT-DETR
 ├── evaluation/              # 统一评估脚本与对比结果
 ├── system/
 │   ├── backend/             # 推理服务、算法集成
