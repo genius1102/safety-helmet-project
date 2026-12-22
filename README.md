@@ -56,6 +56,7 @@ safety-helmet-project/
 
 - [x] 创建 GitHub 私有仓库
 - [x] 初始化仓库目录结构
+- [x] 复制原始数据到本地 `data/raw/`（不入库）
 - [ ] 确认团队统一数据划分
 - [ ] 完成环境安装（Python / 深度学习框架 / GPU）
 - [ ] 算法一 YOLO 训练与评估

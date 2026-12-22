@@ -55,6 +55,7 @@
 | 项目 | 结果 |
 | --- | --- |
 | 原始数据路径 | `D:\桌面\大数据综合应用\VOC2028\VOC2028` |
+| 仓库内数据副本 | `D:\safety-helmet-project\data\raw\VOC2028`（已复制，7581 张图 / 7581 XML，已被 `.gitignore` 忽略） |
 | Annotations | 7581 个 XML，约 28.6 MB |
 | JPEGImages | 7581 张 JPG，约 1075.3 MB |
 | 类别 | `hat`（戴帽）、`person`（未戴帽的人） |
