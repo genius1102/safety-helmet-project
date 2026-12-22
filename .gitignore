@@ -1,0 +1,53 @@
+# --- 数据集与大文件（不入库） ---
+data/raw/
+dataset/
+VOC2028/
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.rar
+
+# --- 模型权重（不入库，通过 Release / 网盘 / Git LFS 另行管理） ---
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.engine
+*.params
+*.h5
+*.pb
+*.tflite
+algorithms/**/weights/*
+!algorithms/**/weights/.gitkeep
+
+# --- 训练与推理输出 ---
+runs/
+outputs/
+algorithms/**/results/*
+!algorithms/**/results/.gitkeep
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+
+# --- 环境变量与密钥 ---
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# --- IDE / 操作系统 ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
