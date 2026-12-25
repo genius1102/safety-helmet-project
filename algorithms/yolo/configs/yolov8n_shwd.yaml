@@ -1,0 +1,40 @@
+# 算法一：YOLOv8n 安全帽检测训练配置
+# 数据划分见 data/splits/，实际数据位于 data/processed/（不入库）
+model: yolov8n.pt
+data: data/processed/data.yaml
+project: algorithms/yolo/results/runs
+name: yolov8n_shwd
+
+epochs: 50
+imgsz: 640
+batch: 8
+device: 0
+workers: 2
+seed: 42
+deterministic: true
+patience: 15
+fraction: 1.0
+
+optimizer: auto
+lr0: 0.01
+lrf: 0.01
+momentum: 0.937
+weight_decay: 0.0005
+warmup_epochs: 3.0
+warmup_momentum: 0.8
+warmup_bias_lr: 0.1
+cos_lr: false
+close_mosaic: 10
+box: 7.5
+cls: 0.5
+dfl: 1.5
+
+amp: true
+cache: false
+pretrained: true
+plots: true
+save: true
+save_period: -1
+val: true
+verbose: true
+exist_ok: true

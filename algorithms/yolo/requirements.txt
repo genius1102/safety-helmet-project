@@ -1,0 +1,6 @@
+# 算法一 YOLO 依赖（Python 3.11）
+# 需要先安装与本机 CUDA 匹配的 PyTorch / torchvision。
+# 本项目验证环境：torch 2.7.0+cu118、torchvision 0.22.0+cu118。
+ultralytics==8.2.103
+numpy==1.26.4
+opencv-python==4.11.0.86
