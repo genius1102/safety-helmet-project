@@ -25,7 +25,7 @@ algorithms/yolo/
 ## 环境
 
 - Python 3.11；
-- PyTorch / torchvision（需 CUDA 版本，与本机显卡驱动匹配）；
+- PyTorch / torchvision（按所在机器选择匹配的 CUDA 版本）；
 - `pip install -r algorithms/yolo/requirements.txt`。
 
 依赖版本见 `requirements.txt`。本实现使用 PyTorch，不沿用参考仓库的 MXNet/GluonCV 路线，报告中需说明原因与差异。
@@ -94,6 +94,10 @@ python algorithms/yolo/infer.py --weights algorithms/yolo/weights/best.pt --sour
 ```
 
 输出 `bbox` 为原图像素坐标，`label` 为 `helmet` 或 `no_helmet`，`score` 为置信度；默认 `conf=0.25`、`iou=0.5`、`imgsz=640`。
+
+## 最终结果
+
+最终权重保存在本地 `algorithms/yolo/weights/best.pt`（不入库）。测试集指标、训练曲线、测试集曲线、正常检测示例和失败案例保存在 `algorithms/yolo/results/final/`；完整算法说明和评估结论见 `docs/yolo_section.md`。
 
 ## 可视化与失败案例
 
