@@ -93,6 +93,23 @@ python algorithms/yolo/infer.py --weights algorithms/yolo/weights/best.pt --sour
 
 输出 `bbox` 为原图像素坐标，`label` 为 `helmet` 或 `no_helmet`，`score` 为置信度；默认 `conf=0.25`、`iou=0.5`、`imgsz=640`。
 
+## 可视化与失败案例
+
+最终模型确定后，在 `test` 划分上运行：
+
+```powershell
+python algorithms/yolo/visualize.py --weights algorithms/yolo/results/runs/yolov8n_shwd/weights/best.pt --split test --out-dir algorithms/yolo/results/final
+```
+
+输出包括：
+
+- `visualizations/`：正常检测结果示例；
+- `failure_cases/<类别>/`：漏检、小目标漏检、遮挡/密集、误检案例；
+- `analysis_summary.json`：统计汇总和所选案例；
+- `per_image_metrics.csv`：逐图 TP/FP/FN 等统计。
+
+`visualize.py` 中的 `conf`、`iou` 应与最终 `evaluate.py` 评估保持一致；该脚本统计的 TP/FP/FN 是固定阈值下的匹配统计，mAP 仍以 `evaluate.py` 的 `metrics.json` 为准。
+
 ## 约束
 
 - 不使用官方预训练模型指标冒充自己的结果；
