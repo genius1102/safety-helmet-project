@@ -70,6 +70,8 @@ python algorithms/yolo/evaluate.py --weights algorithms/yolo/results/runs/yolov8
 
 输出 `mAP@0.5`、`mAP@0.5:0.95`、Precision、Recall、F1、推理时间、FPS、模型大小和每类指标，并写入 `metrics.json`。`test` 只用于最终评估。
 
+评估默认使用 `conf=0.001`、`iou=0.7`，与标准验证口径一致；Precision / Recall / F1 取最大 F1 点。部署推理仍使用 `conf=0.25`、`iou=0.5`。如团队统一采用其他阈值，可在评估时通过参数覆盖。
+
 ## 推理接口
 
 供系统后端调用：

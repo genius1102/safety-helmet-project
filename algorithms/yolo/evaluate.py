@@ -30,8 +30,13 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--batch", type=int, default=8)
     parser.add_argument("--device", default="0")
     parser.add_argument("--workers", type=int, default=2)
-    parser.add_argument("--conf", type=float, default=0.25, help="置信度阈值")
-    parser.add_argument("--iou", type=float, default=0.5, help="NMS IoU 阈值")
+    parser.add_argument(
+        "--conf",
+        type=float,
+        default=0.001,
+        help="评估时保留预测的置信度下限；默认 0.001 以计算完整 mAP/max-F1",
+    )
+    parser.add_argument("--iou", type=float, default=0.7, help="NMS IoU 阈值，默认 0.7")
     parser.add_argument("--project", default="algorithms/yolo/results/eval")
     parser.add_argument("--name", help="评估输出目录名")
     return parser.parse_args()
