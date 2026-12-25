@@ -1,0 +1,199 @@
+{
+  "weights": "algorithms/yolo/weights/best.pt",
+  "split": "test",
+  "imgsz": 640,
+  "conf": 0.25,
+  "iou": 0.5,
+  "match_iou": 0.5,
+  "small_area_ratio": 0.002,
+  "images_analyzed": 1133,
+  "totals": {
+    "gt": 13923,
+    "pred": 14467,
+    "tp": 12403,
+    "fp": 2064,
+    "fn": 1520,
+    "precision": 0.8573304762563074,
+    "recall": 0.8908281261222438,
+    "f1": 0.8737583656216978,
+    "small_missed": 1296,
+    "gt_overlap_pairs": 287
+  },
+  "per_class": {
+    "0": {
+      "gt": 1204,
+      "pred": 1205,
+      "tp": 1094,
+      "fp": 111,
+      "fn": 110
+    },
+    "1": {
+      "gt": 12719,
+      "pred": 13262,
+      "tp": 11309,
+      "fp": 1953,
+      "fn": 1410
+    }
+  },
+  "selected_normal": [
+    {
+      "stem": "000983",
+      "image": "visualizations/000983.jpg",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "stem": "001089",
+      "image": "visualizations/001089.jpg",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "stem": "part2_000842",
+      "image": "visualizations/part2_000842.jpg",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "stem": "PartB_00653",
+      "image": "visualizations/PartB_00653.jpg",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "stem": "000253",
+      "image": "visualizations/000253.jpg",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "stem": "PartB_00695",
+      "image": "visualizations/PartB_00695.jpg",
+      "tp": 4,
+      "fp": 0,
+      "fn": 0
+    }
+  ],
+  "selected_failures": [
+    {
+      "category": "missed_detection",
+      "stem": "part2_002051",
+      "image": "failure_cases/missed_detection/part2_002051.jpg",
+      "tp": 3,
+      "fp": 7,
+      "fn": 5,
+      "gt_count": 8,
+      "pred_count": 10,
+      "small_missed": 0,
+      "overlap_pairs": 0,
+      "max_fp_conf": 0.777039110660553
+    },
+    {
+      "category": "missed_detection",
+      "stem": "PartA_01643",
+      "image": "failure_cases/missed_detection/PartA_01643.jpg",
+      "tp": 9,
+      "fp": 3,
+      "fn": 5,
+      "gt_count": 14,
+      "pred_count": 12,
+      "small_missed": 4,
+      "overlap_pairs": 0,
+      "max_fp_conf": 0.7213492393493652
+    },
+    {
+      "category": "small_objects",
+      "stem": "000795",
+      "image": "failure_cases/small_objects/000795.jpg",
+      "tp": 4,
+      "fp": 5,
+      "fn": 3,
+      "gt_count": 7,
+      "pred_count": 9,
+      "small_missed": 3,
+      "overlap_pairs": 0,
+      "max_fp_conf": 0.6670417785644531
+    },
+    {
+      "category": "small_objects",
+      "stem": "PartA_00189",
+      "image": "failure_cases/small_objects/PartA_00189.jpg",
+      "tp": 1,
+      "fp": 3,
+      "fn": 3,
+      "gt_count": 4,
+      "pred_count": 4,
+      "small_missed": 3,
+      "overlap_pairs": 0,
+      "max_fp_conf": 0.5628231167793274
+    },
+    {
+      "category": "occlusion_dense",
+      "stem": "PartB_01162",
+      "image": "failure_cases/occlusion_dense/PartB_01162.jpg",
+      "tp": 21,
+      "fp": 2,
+      "fn": 2,
+      "gt_count": 23,
+      "pred_count": 23,
+      "small_missed": 1,
+      "overlap_pairs": 4,
+      "max_fp_conf": 0.4137689769268036
+    },
+    {
+      "category": "occlusion_dense",
+      "stem": "PartB_02006",
+      "image": "failure_cases/occlusion_dense/PartB_02006.jpg",
+      "tp": 25,
+      "fp": 0,
+      "fn": 1,
+      "gt_count": 26,
+      "pred_count": 25,
+      "small_missed": 0,
+      "overlap_pairs": 4,
+      "max_fp_conf": 0.0
+    },
+    {
+      "category": "false_positives",
+      "stem": "001306",
+      "image": "failure_cases/false_positives/001306.jpg",
+      "tp": 3,
+      "fp": 1,
+      "fn": 1,
+      "gt_count": 4,
+      "pred_count": 4,
+      "small_missed": 0,
+      "overlap_pairs": 0,
+      "max_fp_conf": 0.877312183380127
+    },
+    {
+      "category": "false_positives",
+      "stem": "000442",
+      "image": "failure_cases/false_positives/000442.jpg",
+      "tp": 1,
+      "fp": 1,
+      "fn": 1,
+      "gt_count": 2,
+      "pred_count": 2,
+      "small_missed": 0,
+      "overlap_pairs": 0,
+      "max_fp_conf": 0.8688329458236694
+    }
+  ],
+  "notes": {
+    "colors": "GT=绿色, 预测=红色, MISS=黄色, FP=品红色；正常示例为 Ultralytics 绘图。",
+    "metrics": "totals 为固定 conf/iou 下贪心 IoU 匹配统计，不等同于 AP/mAP，mAP 以 evaluate.py 为准。",
+    "failure_categories": {
+      "missed_detection": "漏检数量最多的图片；",
+      "small_objects": "存在面积占比小于阈值的漏检目标；",
+      "occlusion_dense": "真值框重叠较多且存在漏检；",
+      "false_positives": "误检置信度较高。"
+    }
+  },
+  "weights_sha256": "58d14a4b82cd14f825f2ea3d863fea053e05f6a85119e911c7dc7b09c24ca389"
+}
