@@ -27,6 +27,9 @@ runs/
 outputs/
 algorithms/**/results/*
 !algorithms/**/results/.gitkeep
+# YOLO 最终评估结果（指标、图表、可视化）允许提交；原始 runs/eval/predict 仍忽略
+!algorithms/yolo/results/final/
+!algorithms/yolo/results/final/**
 
 # --- Python ---
 __pycache__/
