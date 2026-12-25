@@ -1,5 +1,6 @@
 # --- 数据集与大文件（不入库） ---
 data/raw/
+data/processed/
 dataset/
 VOC2028/
 *.zip

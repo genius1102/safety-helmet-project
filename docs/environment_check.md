@@ -45,10 +45,10 @@
 因此：
 
 - **MXNet GPU 路线在当前 Windows + RTX 3050 环境基本不可行**；
-- MXNet CPU 版可安装，但用 7581 张图训练 YOLO 会非常慢；
+- MXNet CPU 版可安装，但用 7544 张图训练 YOLO 会非常慢；
 - GluonCV 0.10.5 可在 pip 查到，但在 Python 3.11 上的兼容性尚未验证。
 
-**建议**：改用 **PyTorch + Ultralytics YOLO**（如 YOLOv8n / YOLO11n）在 Python 3.11 + CUDA 上训练。这是对交接文档默认 MXNet 路线的偏离，**需要你确认后**再安装和改代码；报告中应写明"参考仓库为 MXNet/GluonCV，因 Windows 无可用 GPU 版 MXNet 而改用 PyTorch 实现"。
+**已确认**：采用 **PyTorch + Ultralytics YOLO**（如 YOLOv8n / YOLO11n）在 Python 3.11 + CUDA 上训练。这是对交接文档默认 MXNet 路线的偏离；报告中应写明"参考仓库为 MXNet/GluonCV，因 Windows 无可用 GPU 版 MXNet 而改用 PyTorch 实现"。
 
 ## 4. 数据检查
 
@@ -60,23 +60,22 @@
 | JPEGImages | 7581 张 JPG，约 1075.3 MB |
 | 类别 | `hat`（戴帽）、`person`（未戴帽的人） |
 | 原始 ImageSets | `train.txt` 5457、`val.txt` 607、`trainval.txt` 6064、`test.txt` 1517 |
-| 清洗后数据集 | **不存在**（未找到 `dataset/`、`data.yaml`、`split.json`） |
+| 清洗后数据集 | **已提供**（2026-12-25）：7544 张图 / 94,048 个框（YOLO 格式），类别名 `helmet` / `no_helmet` |
+| 仓库内清洗后副本 | `D:\safety-helmet-project\data\processed`（已复制，不入库） |
 | 清洗脚本 | **未找到** `prepare_dataset.py` |
-| 团队统一划分 | **不存在**（无 `data/splits/train.txt`、`val.txt`、`test.txt`） |
+| 团队统一划分 | **已确认并提交**：`data/splits/{train,val,test}.txt`，5280 / 1131 / 1133 |
 
-### 划分口径问题（训练前必须解决）
+### 已确认的划分口径
 
-- 参考数据自带的划分是 `trainval 6064 / test 1517`（约 8:2），其中 `train 5457 / val 607`；
-- `mywork.md` 计划 7:2:1、seed=42，数量 5306 / 1516 / 759；
-- `数据集.md` 写的是 0.7:0.15:0.15、seed=42，数量 5280 / 1131 / 1133；
-- 清洗后有效图片数（7544）与原始数（7581）也不同。
+- 采用数据组清洗后的 7544 张图片，0.7 : 0.15 : 0.15、seed=42 → 5280 / 1131 / 1133；
+- 划分已固定到 `data/splits/`，算法一和算法二共用；
+- 官方 `ImageSets/Main` 划分未采用：原始数据有 37 组重复图片，其中 16 组跨 train/val/test，存在泄漏风险；
+- 数据检查结果：7544 张图片全部可读，无重复；标签 94,048 个框与 `stats.json` 一致；三个划分互不重叠。
 
-**结论：三套口径不一致，必须先由全组确认唯一划分，写入 `data/splits/`，所有算法共用。**
+## 5. 下一步
 
-## 5. 下一步（待确认后执行）
-
-1. 你确认框架路线：PyTorch + Ultralytics YOLO（推荐）或 MXNet CPU；
-2. 与组员确认统一划分比例，生成/获取 `data/splits/{train,val,test}.txt`；
-3. 准备 YOLO 格式数据与 `data.yaml`；
-4. 安装依赖并做小 epoch smoke test；
-5. 正式训练、验证、评估，并产出报告章节。
+1. 数据划分已固定到 main 的 `data/splits/`；
+2. 在 `feature/algorithm/yolo` 分支上完成 YOLO 数据配置、训练/评估/推理代码与环境安装；
+3. 小 epoch smoke test 后正式训练；
+4. 在测试集上做最终评估、可视化与失败案例；
+5. 产出报告章节和复现记录。
