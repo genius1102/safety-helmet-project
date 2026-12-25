@@ -52,23 +52,7 @@ safety-helmet-project/
 - 原始数据保存在本地 `data/raw/`，清洗后的 YOLO 格式数据保存在 `data/processed/`，两者均被 `.gitignore` 忽略。
 - 团队统一划分已固定在 `data/splits/{train,val,test}.txt`：5280 / 1131 / 1133（0.7 : 0.15 : 0.15，seed=42），两个算法共用。
 
-## 当前状态
-
-- [x] 创建 GitHub 仓库（已公开）
-- [x] 初始化仓库目录结构
-- [x] 复制原始数据到本地 `data/raw/`（不入库）
-- [x] 确认团队统一数据划分（7544 张，5280 / 1131 / 1133）
-- [x] 复制清洗后数据到本地 `data/processed/`（不入库）
-- [ ] 完成环境安装（Python / 深度学习框架 / GPU）
-- [ ] 算法一 YOLO 训练与评估
-- [ ] 算法二实现与统一评估
-- [ ] 系统集成与智慧大屏
-
-环境与数据检查结果见 [docs/environment_check.md](docs/environment_check.md)。
-
-## 快速开始
-
-数据划分已确定；YOLO 相关开发在 `feature/algorithm/yolo` 分支进行。基本约定：
+## 实验约定
 
 - 所有实验记录：命令、随机种子、环境版本、数据划分、权重路径、指标；
 - 测试集只用于最终评估，不参与调参；
