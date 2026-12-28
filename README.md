@@ -37,7 +37,7 @@ safety-helmet-project/
 │   └── scripts/             # 清洗、转换、划分脚本
 ├── algorithms/
 │   ├── yolo/                # 算法一：YOLO（当前重点）
-│   └── <second-model>/      # 算法二：RT-DETR
+│   └── rtdetr/      # 算法二：RT-DETR
 ├── evaluation/              # 统一评估脚本与对比结果
 ├── system/
 │   ├── backend/             # 推理服务、算法集成
