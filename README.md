@@ -17,38 +17,38 @@
 
 | 角色 | 成员 | 负责目录 |
 | --- | --- | --- |
-| 数据预处理与统计 | 待填写 | `data/` |
-| 算法一：YOLO | 待填写 | `algorithms/yolo/` |
-| 算法二：RT-DETR | 待填写 | `algorithms/<second-model>/` |
-| 后端算法集成 | 待填写 | `system/backend/` |
-| 前端智慧大屏 | 待填写 | `system/frontend/` |
+| 数据预处理与统计 | `data/` |
+| 算法一：YOLO | `algorithms/yolo/` |
+| 算法二：RT-DETR |  `algorithms/rtdetr/` |
+| 后端算法集成 |  `system/backend/` |
+| 前端智慧大屏 |  `system/frontend/` |
 
 ## 仓库结构
 
 ```
 safety-helmet-project/
-├── README.md
-├── docs/                    # 选题要求、数据集说明、环境检查、报告章节
+├── docs/                       # 选题要求、数据集说明、报告章节
 ├── data/
-│   ├── README.md            # 数据与划分说明
-│   ├── raw/                 # 原始数据（不入库）
-│   ├── processed/           # 清洗后的 YOLO 数据（不入库）
-│   ├── splits/              # 团队统一划分 train/val/test.txt
-│   └── scripts/             # 清洗、转换、划分脚本
+│   └── splits/                 # 数据集划分
 ├── algorithms/
-│   ├── yolo/                # 算法一：YOLO（当前重点）
-│   └── <second-model>/      # 算法二：RT-DETR
-├── evaluation/              # 统一评估脚本与对比结果
+│   └── yolo/                   # 算法一：YOLO
+│       ├── configs/            # 训练配置
+│       ├── results/
+│       │   └── final/          # 最终评估结果与可视化
+│       │       ├── failure_cases/
+│       │       └── visualizations/
+│       └── weights/
+├── evaluation/                 # 统一评估
 ├── system/
-│   ├── backend/             # 推理服务、算法集成
-│   └── frontend/            # 智慧大屏前端
-└── tests/                   # 测试
+│   ├── backend/                # 后端
+│   └── frontend/               # 前端
+└── tests/                      # 测试
 ```
 
 ## 数据集
 
 - 数据集：`njvisionpower/Safety-Helmet-Wearing-Dataset`（SHWD），原始数据 7581 张图 / 7581 份 XML；清洗后 7544 张图 / 94,048 个标注框。
-- 类别映射：0 = `helmet`（已戴安全帽，对应交接文档的 `hat`），1 = `no_helmet`（未戴安全帽，对应交接文档的 `person`）；以 `data/processed/data.yaml` 为准。
+- 类别映射：0 = `helmet`（已戴安全帽，对应 SHWD 原始标注 `hat`），1 = `no_helmet`（未戴安全帽，对应 SHWD 原始标注 `person`）；以 `data/processed/data.yaml` 为准。
 - 原始数据保存在本地 `data/raw/`，清洗后的 YOLO 格式数据保存在 `data/processed/`，两者均被 `.gitignore` 忽略。
 - 团队统一划分已固定在 `data/splits/{train,val,test}.txt`：5280 / 1131 / 1133（0.7 : 0.15 : 0.15，seed=42），两个算法共用。
 

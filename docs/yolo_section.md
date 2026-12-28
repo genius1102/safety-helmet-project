@@ -147,7 +147,7 @@ RT-DETR 的具体结果由算法二负责人补充后，与本算法结果合并
 
 ## 9. 复现说明
 
-依赖安装：`pip install -r algorithms/yolo/requirements.txt`；数据准备：本地 `data/processed/`（不入库），划分文件见 `data/splits/`。
+依赖安装：`pip install -r algorithms/yolo/requirements.txt`；数据准备：划分文件见 `data/splits/`。
 
 ```powershell
 # 训练（配置见 algorithms/yolo/configs/yolov8n_shwd.yaml）
