@@ -17,11 +17,11 @@
 
 | 角色 | 成员 | 负责目录 |
 | --- | --- | --- |
-| 数据预处理与统计 | `data/` |
-| 算法一：YOLO | `algorithms/yolo/` |
-| 算法二：RT-DETR |  `algorithms/rtdetr/` |
-| 后端算法集成 |  `system/backend/` |
-| 前端智慧大屏 |  `system/frontend/` |
+| 数据预处理与统计 | |`data/` |
+| 算法一：YOLO | |`algorithms/yolo/` |
+| 算法二：RT-DETR | |`algorithms/rtdetr/` |
+| 后端算法集成 |  |`system/backend/` |
+| 前端智慧大屏 |  |`system/frontend/` |
 
 ## 仓库结构
 
